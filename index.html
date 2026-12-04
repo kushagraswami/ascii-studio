@@ -522,12 +522,35 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d4;font-family:"IBM Pl
 </script>
 <script>
 (function () {
-  var SETTINGS = {"shared": {"palette": "custom", "mode": "source", "bg": "#000000", "bgLift": 0, "bloom": "#e5e4ec", "deep": "#4a3f36", "mid": "#b08050", "bright": "#ece6d4", "amber": "#c8843c", "gain": 1.6, "highlight": 0.83, "glyphWeight": 500, "highlightFrom": 0.49, "bloomAlpha": 0.66, "bloomA": 4.5, "bloomB": 12, "flicker": 0.01, "pulse": 0.4, "flightLit": 1, "glyphSet": "reference", "minB": 9, "relief": 500, "reliefFramed": 200, "focal": 770, "float": 0.5, "sizeExp": 0.66, "stagger": 0.5, "approach": 900, "departDepth": 60, "windLift": 100, "wisp": 12, "hoverRadius": 400, "hoverScatter": 120, "hoverEase": 0.46, "hoverSwirl": 0.47, "hoverJitter": 3, "travel": 1.5, "holdMul": 1, "idleSpeed": 0.5, "depthSize": 0.69, "scanA": 0.01, "scanP": 3, "noise": 0.01, "autoplay": 1, "whites": 0.71, "darks": 0.29, "saturation": 2.21, "shapeShift": 0, "shapeSpread": 1, "invert": 0, "invFill": 232, "invTexture": 41, "invColor": "#b08050", "rotOn": 1, "rotAxis": "y", "rotAmp": 6, "rotPeriod": 30}, "desktop": {"cell": 6, "cap": 30000, "dprCap": 1.5, "fpsCap": 60}, "phone": {"cell": 5, "cap": 16000, "dprCap": 1.5, "fpsCap": 60}, "inherit": []};
-  var img = new Image();
+  var BASE = {"shared": {"palette": "custom", "mode": "source", "bg": "#000000", "bgLift": 0, "bloom": "#e5e4ec", "deep": "#4a3f36", "mid": "#b08050", "bright": "#ece6d4", "amber": "#c8843c", "gain": 1.6, "highlight": 0.83, "glyphWeight": 500, "highlightFrom": 0.49, "bloomAlpha": 0.66, "bloomA": 4.5, "bloomB": 12, "flicker": 0.01, "pulse": 0.4, "flightLit": 1, "glyphSet": "reference", "minB": 9, "relief": 500, "reliefFramed": 200, "focal": 770, "float": 0.5, "sizeExp": 0.66, "stagger": 0.5, "approach": 900, "departDepth": 60, "windLift": 100, "wisp": 12, "hoverRadius": 400, "hoverScatter": 120, "hoverEase": 0.46, "hoverSwirl": 0.47, "hoverJitter": 3, "travel": 1.5, "holdMul": 1, "idleSpeed": 0.5, "depthSize": 0.69, "scanA": 0.01, "scanP": 3, "noise": 0.01, "autoplay": 1, "whites": 0.71, "darks": 0.29, "saturation": 2.21, "shapeShift": 0, "shapeSpread": 1, "invert": 0, "invFill": 232, "invTexture": 41, "invColor": "#b08050", "rotOn": 1, "rotAxis": "y", "rotAmp": 6, "rotPeriod": 30}, "desktop": {"cell": 6, "cap": 30000, "dprCap": 1.5, "fpsCap": 60}, "phone": {"cell": 5, "cap": 16000, "dprCap": 1.5, "fpsCap": 60}, "inherit": []};
+  // Speed: auto movement at half (idle drift and 3D swing), per Kushagra 5 Dec.
+  BASE.shared.idleSpeed = 0.25;
+  BASE.shared.rotPeriod = 60;
+  // Responsive: tuned on 14 to 16 inch Macs (1512 px wide and up = 1).
+  // Smaller screens get smaller, denser letters and a smaller cursor ripple.
+  function tuned() {
+    var w = window.innerWidth || 1512, k = Math.min(1, w / 1512);
+    var S = JSON.parse(JSON.stringify(BASE));
+    var cell = Math.max(3, +(6 * Math.max(0.55, k)).toFixed(1));
+    S.desktop.cell = cell; S.phone.cell = cell;
+    S.phone.cap = 30000;
+    var hk = Math.max(0.3, k);
+    S.shared.hoverRadius = Math.round(BASE.shared.hoverRadius * hk);
+    S.shared.hoverScatter = Math.round(BASE.shared.hoverScatter * hk);
+    S.shared.hoverJitter = +(BASE.shared.hoverJitter * Math.max(0.5, k)).toFixed(1);
+    return S;
+  }
+  var field, img = new Image(), lastW = 0, t = 0;
   img.onload = function () {
-    createAsciiField(document.querySelector('.asf-screen canvas'), { picture: img, depth: null, settings: SETTINGS, frame: "center" });
+    lastW = window.innerWidth;
+    field = createAsciiField(document.querySelector('.asf-screen canvas'), { picture: img, depth: null, settings: tuned(), frame: "center" });
+    window.asciiField = field;
   };
   img.src = 'torii.png';
+  window.addEventListener('resize', function () {
+    clearTimeout(t);
+    t = setTimeout(function () { if (field && Math.abs(window.innerWidth - lastW) > 40) { lastW = window.innerWidth; field.setSettings(tuned()); } }, 200);
+  });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9c6b4e43f0bb4587ada5e95ec5e4eab0"}'></script><!-- End Cloudflare Web Analytics -->
