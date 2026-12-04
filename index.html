@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <title>ASCII Studio</title>
 <meta name="description" content="Kushagra Swami · Head of design · Design is the moat, in the AI age.">
-<link rel="icon" href="/favicon.ico?v=2" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCII Studio">
 <meta property="og:title" content="ASCII Studio">
@@ -545,7 +545,7 @@ html,body{margin:0;height:100%;background:#1c1c1c;color:#ece6d4;font-family:"IBM
     S.phone.dprCap = 3;
     if (k < 1) S.desktop.dprCap = 2;
     // Smaller letters carry less light, so brighten them as they shrink (phone about 1.45x).
-    var lk = Math.pow(6 / cell, 0.8);
+    var lk = Math.pow(6 / cell, 0.45);
     S.shared.gain = +(BASE.shared.gain * lk).toFixed(2);
     S.shared.darks = +(BASE.shared.darks * Math.min(1, 1 / lk)).toFixed(2);
     S.shared.whites = Math.min(1, +(BASE.shared.whites * lk).toFixed(2));
