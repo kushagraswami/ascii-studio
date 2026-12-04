@@ -32,10 +32,10 @@
 .asf-screen>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .asf-screen::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(3,3,12,var(--asf-scan-a,.2)) 0,rgba(3,3,12,var(--asf-scan-a,.2)) 1px,transparent 1px,transparent var(--asf-scan-p,3px))}
 .asf-screen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:var(--asf-noise,.03);mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.8' fill='%23fff'/%3E%3C/svg%3E");background-size:110px 110px}
-html,body{margin:0;height:100%;background:#1c1c1c;color:#ece6d4;font-family:"IBM Plex Mono",ui-monospace,monospace}
+html,body{margin:0;height:100%;background:#0a0a0a;color:#ece6d4;font-family:"IBM Plex Mono",ui-monospace,monospace}
 .asf-screen{position:fixed;inset:0}
 .hold{position:fixed;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;text-align:center}
-.hold div{padding:34px 56px;background:radial-gradient(closest-side,rgba(28,28,28,.92) 55%,rgba(28,28,28,0));text-shadow:0 0 12px #000,0 0 3px #000}
+.hold div{padding:34px 56px;background:radial-gradient(closest-side,rgba(10,10,10,.92) 55%,rgba(10,10,10,0));text-shadow:0 0 12px #000,0 0 3px #000}
 .hold h1{margin:0;font-weight:500;font-size:clamp(28px,5vw,56px);letter-spacing:.04em}
 .hold p{margin:10px 0 0;font-weight:300;font-size:clamp(12px,1.4vw,15px);letter-spacing:.28em;text-transform:uppercase;color:#cbbfa6}
 @media (max-width:600px){
@@ -532,7 +532,7 @@ html,body{margin:0;height:100%;background:#1c1c1c;color:#ece6d4;font-family:"IBM
   // Speed: auto movement at half (idle drift and 3D swing), per Kushagra 5 Dec.
   BASE.shared.idleSpeed = 0.25;
   BASE.shared.rotPeriod = 45;
-  BASE.shared.bg = '#1c1c1c';
+  BASE.shared.bg = '#0a0a0a';
   // Responsive: tuned on 14 to 16 inch Macs (1512 px wide and up = 1).
   // Smaller screens get smaller, denser letters and a smaller cursor ripple.
   function tuned() {
