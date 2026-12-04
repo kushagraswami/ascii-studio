@@ -38,12 +38,13 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d4;font-family:"IBM Pl
 .hold div{padding:34px 56px;background:radial-gradient(closest-side,rgba(0,0,0,.9) 55%,rgba(0,0,0,0));text-shadow:0 0 12px #000,0 0 3px #000}
 .hold h1{margin:0;font-weight:500;font-size:clamp(28px,5vw,56px);letter-spacing:.04em}
 .hold p{margin:10px 0 0;font-weight:300;font-size:clamp(12px,1.4vw,15px);letter-spacing:.28em;text-transform:uppercase;color:#cbbfa6}
+@media (max-width:600px){.hold p span{display:block;margin-top:6px}.hold p .sep{display:none}}
 .hold a{color:inherit;text-decoration:none;pointer-events:auto;border-bottom:1px solid rgba(203,191,166,.4)}
 </style>
 </head>
 <body>
 <section class="asf-screen" aria-hidden="true"><canvas></canvas></section>
-<main class="hold"><div><h1>ASCII Studio</h1><p>Coming soon &middot; by <a href="https://x.com/kushagra_swami1">Kushagra Swami</a></p></div></main>
+<main class="hold"><div><h1>ASCII Studio</h1><p><span>Coming soon</span><span class="sep"> &middot; </span><span>by <a href="https://x.com/kushagra_swami1">Kushagra Swami</a></span></p></div></main>
 <script>
 /* ASCII FIELD ENGINE (ASCII Studio, refactored from 03d "ascii-engine-reference.html", Build 3, 24 Nov 2026).
    One picture, one field. Shared verbatim by the tool and every drop-in export.
