@@ -38,6 +38,12 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d4;font-family:"IBM Pl
 .hold div{padding:34px 56px;background:radial-gradient(closest-side,rgba(0,0,0,.9) 55%,rgba(0,0,0,0));text-shadow:0 0 12px #000,0 0 3px #000}
 .hold h1{margin:0;font-weight:500;font-size:clamp(28px,5vw,56px);letter-spacing:.04em}
 .hold p{margin:10px 0 0;font-weight:300;font-size:clamp(12px,1.4vw,15px);letter-spacing:.28em;text-transform:uppercase;color:#cbbfa6}
+@media (max-width:600px){
+  body{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100svh}
+  .asf-screen{position:relative;inset:auto;width:100vw;height:calc(100vw * 933 / 1440);flex:none}
+  .hold{position:static;display:block;margin-top:calc(32px - 3.24vw);pointer-events:auto}
+  .hold div{padding:0;background:none;text-shadow:none}
+}
 @media (max-width:600px){.hold p span{display:block;margin-top:6px}.hold p .sep{display:none}}
 .hold a{color:inherit;text-decoration:none;pointer-events:auto;border-bottom:1px solid rgba(203,191,166,.4)}
 </style>
@@ -525,7 +531,7 @@ html,body{margin:0;height:100%;background:#000;color:#ece6d4;font-family:"IBM Pl
   var BASE = {"shared": {"palette": "custom", "mode": "source", "bg": "#000000", "bgLift": 0, "bloom": "#e5e4ec", "deep": "#4a3f36", "mid": "#b08050", "bright": "#ece6d4", "amber": "#c8843c", "gain": 1.6, "highlight": 0.83, "glyphWeight": 500, "highlightFrom": 0.49, "bloomAlpha": 0.66, "bloomA": 4.5, "bloomB": 12, "flicker": 0.01, "pulse": 0.4, "flightLit": 1, "glyphSet": "reference", "minB": 9, "relief": 500, "reliefFramed": 200, "focal": 770, "float": 0.5, "sizeExp": 0.66, "stagger": 0.5, "approach": 900, "departDepth": 60, "windLift": 100, "wisp": 12, "hoverRadius": 400, "hoverScatter": 120, "hoverEase": 0.46, "hoverSwirl": 0.47, "hoverJitter": 3, "travel": 1.5, "holdMul": 1, "idleSpeed": 0.5, "depthSize": 0.69, "scanA": 0.01, "scanP": 3, "noise": 0.01, "autoplay": 1, "whites": 0.71, "darks": 0.29, "saturation": 2.21, "shapeShift": 0, "shapeSpread": 1, "invert": 0, "invFill": 232, "invTexture": 41, "invColor": "#b08050", "rotOn": 1, "rotAxis": "y", "rotAmp": 6, "rotPeriod": 30}, "desktop": {"cell": 6, "cap": 30000, "dprCap": 1.5, "fpsCap": 60}, "phone": {"cell": 5, "cap": 16000, "dprCap": 1.5, "fpsCap": 60}, "inherit": []};
   // Speed: auto movement at half (idle drift and 3D swing), per Kushagra 5 Dec.
   BASE.shared.idleSpeed = 0.25;
-  BASE.shared.rotPeriod = 60;
+  BASE.shared.rotPeriod = 45;
   // Responsive: tuned on 14 to 16 inch Macs (1512 px wide and up = 1).
   // Smaller screens get smaller, denser letters and a smaller cursor ripple.
   function tuned() {
