@@ -4,7 +4,7 @@ Turn your pictures into moving ASCII art, right in the browser.
 
 Designed and built by [Kushagra Swami](https://github.com/kushagraswami) with Claude.
 
-**Try it:** link coming at launch.
+**Try it:** https://ascii.kushagraswami.com
 
 ---
 
